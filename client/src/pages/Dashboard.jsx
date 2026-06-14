@@ -1,11 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  BarChart3, 
   TrendingUp, 
   FileText, 
   Plus,
-  Eye,
   Trash2,
   RefreshCw,
   Calendar,
@@ -15,8 +13,6 @@ import {
   X
 } from 'lucide-react';
 import { 
-  BarChart, 
-  Bar, 
   XAxis, 
   YAxis, 
   CartesianGrid, 
@@ -49,6 +45,7 @@ const Dashboard = () => {
   useEffect(() => {
     loadReports(currentPage);
     loadDashboardStats();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentPage]);
 
   // Handle escape key to close modal
@@ -347,24 +344,24 @@ const Dashboard = () => {
         {/* Report Detail Modal */}
         {selectedReport && (
           <div 
-            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 z-50 animate-fade-in"
             onClick={handleCloseModal}
           >
             <div 
-              className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-xl max-w-4xl w-full max-h-[95vh] sm:max-h-[90vh] overflow-hidden flex flex-col shadow-2xl animate-slide-up"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="flex items-center justify-between p-6 border-b border-gray-200">
-                <div className="flex items-center space-x-3">
-                  <div className="bg-primary-100 p-2 rounded-lg">
+              <div className="flex items-center justify-between p-4 sm:p-6 border-b border-gray-100 bg-white sticky top-0 z-10">
+                <div className="flex items-center space-x-3 min-w-0">
+                  <div className="bg-primary-100 p-2 rounded-lg flex-shrink-0">
                     <FileText className="h-6 w-6 text-primary-600" />
                   </div>
-                  <div>
-                    <h2 className="text-xl font-semibold text-gray-900">
+                  <div className="min-w-0">
+                    <h2 className="text-lg sm:text-xl font-bold text-gray-900 truncate pr-2">
                       {selectedReport.fileName || 'Resume Analysis'}
                     </h2>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-xs sm:text-sm text-gray-500">
                       {new Date(selectedReport.uploadedAt).toLocaleDateString('en-US', {
                         year: 'numeric',
                         month: 'long',
@@ -377,14 +374,15 @@ const Dashboard = () => {
                 </div>
                 <button
                   onClick={handleCloseModal}
-                  className="p-2 text-gray-400 hover:text-gray-600 transition-colors duration-200"
+                  className="p-2 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-all duration-200"
+                  aria-label="Close modal"
                 >
                   <X className="h-6 w-6" />
                 </button>
               </div>
 
-              {/* Modal Content */}
-              <div className="p-6 space-y-6">
+              {/* Modal Content - Scrollable area */}
+              <div className="p-4 sm:p-6 space-y-6 overflow-y-auto flex-1">
                 {/* Job Fit Score */}
                 <div className="text-center">
                   <div className="text-4xl font-bold text-primary-600 mb-2">

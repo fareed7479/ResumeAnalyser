@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { Link } from 'react-router-dom';
 import { 
   FileText, 
@@ -150,7 +150,7 @@ const Home = () => {
                 Add Job Description
               </h3>
               <p className="text-gray-600">
-                Paste the job description you're applying for. Our AI will compare it with your resume.
+                Paste the job description you&apos;re applying for here. Our AI will compare it with your resume.
               </p>
             </div>
 

@@ -146,19 +146,8 @@ const generateDashboardStats = (reports) => {
   };
 };
 
-/**
- * Validate analysis data structure
- * @param {Object} data - Analysis data to validate
- * @returns {boolean} - Whether data is valid
- */
-const validateAnalysisData = (data) => {
-  const requiredFields = ['fitScore', 'matchedSkills', 'missingSkills', 'suggestions'];
-  return requiredFields.every(field => data.hasOwnProperty(field));
-};
-
 module.exports = {
   generateReport,
   formatReportResponse,
-  generateDashboardStats,
-  validateAnalysisData
+  generateDashboardStats
 };

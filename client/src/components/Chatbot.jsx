@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Send, Bot, User, Loader2 } from 'lucide-react';
 import clsx from 'clsx';
 import { askAI, getChatSuggestions } from '../api/chatAPI';

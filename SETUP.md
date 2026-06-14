@@ -164,6 +164,7 @@ Error: File too large
 **Solution**:
 - Check file size (must be < 10MB)
 - Verify file format (PDF or DOCX only)
+- **Note on DOCX**: To enable DOCX support, you must install the `mammoth` package in the `server` directory and uncomment the implementation in `server/src/services/textExtractor.js`.
 - Ensure multer configuration is correct
 
 #### 4. CORS Errors

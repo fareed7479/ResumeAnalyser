@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { Upload, FileText, X, CheckCircle, AlertCircle } from 'lucide-react';
 import clsx from 'clsx';
 
@@ -33,20 +33,24 @@ const FileUpload = ({
     }
   };
 
+  const [localError, setLocalError] = useState(null);
+
   const handleFileSelect = (file) => {
+    setLocalError(null);
+
     // Validate file type
     const allowedTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
     const allowedExtensions = ['.pdf', '.docx'];
     const fileExtension = file.name.toLowerCase().substring(file.name.lastIndexOf('.'));
     
     if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension)) {
-      error = 'Please upload a PDF or DOCX file only.';
+      setLocalError('Please upload a PDF or DOCX file only.');
       return;
     }
 
     // Validate file size (10MB limit)
     if (file.size > 10 * 1024 * 1024) {
-      error = 'File size must be less than 10MB.';
+      setLocalError('File size must be less than 10MB.');
       return;
     }
 
@@ -142,10 +146,10 @@ const FileUpload = ({
       )}
 
       {/* Error Display */}
-      {error && (
+      {(error || localError) && (
         <div className="mt-3 flex items-center space-x-2 text-error-600">
           <AlertCircle className="h-4 w-4" />
-          <p className="text-sm">{error}</p>
+          <p className="text-sm">{error || localError}</p>
         </div>
       )}
 

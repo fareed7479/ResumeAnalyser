@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useReducer, useEffect } from 'react';
-import { getReports, getDashboardStats } from '../api/resumeAPI';
+import { createContext, useContext, useReducer, useEffect } from 'react';
+import { getReports, getDashboardStats, deleteReport as deleteReportAPI } from '../api/resumeAPI';
 
 // Initial state
 const initialState = {
@@ -196,7 +196,6 @@ export const ReportProvider = ({ children }) => {
     dispatch({ type: ActionTypes.SET_LOADING, payload: true });
     
     try {
-      const { deleteReport: deleteReportAPI } = await import('../api/resumeAPI');
       const result = await deleteReportAPI(reportId);
       
       if (result.success) {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { MessageSquare, Bot, User, Lightbulb } from 'lucide-react';
 import Chatbot from '../components/Chatbot';
 import { useReports } from '../context/ReportContext';
@@ -208,16 +208,16 @@ const ChatAssistant = () => {
               <div className="space-y-2 text-sm">
                 <p className="text-gray-700 font-medium mb-2">Career Development:</p>
                 <ul className="space-y-1 text-gray-600">
-                  <li>• "How can I improve my leadership skills?"</li>
-                  <li>• "What certifications should I pursue?"</li>
-                  <li>• "How do I transition to a new industry?"</li>
+                  <li>• &quot;How can I improve my leadership skills?&quot;</li>
+                  <li>• &quot;What certifications should I pursue?&quot;</li>
+                  <li>• &quot;How do I transition to a new industry?&quot;</li>
                 </ul>
                 
                 <p className="text-gray-700 font-medium mb-2 mt-4">Resume Optimization:</p>
                 <ul className="space-y-1 text-gray-600">
-                  <li>• "How can I make my resume stand out?"</li>
-                  <li>• "What keywords should I include?"</li>
-                  <li>• "How do I quantify my achievements?"</li>
+                  <li>• &quot;How can I make my resume stand out?&quot;</li>
+                  <li>• &quot;What keywords should I include?&quot;</li>
+                  <li>• &quot;How do I quantify my achievements?&quot;</li>
                 </ul>
               </div>
             </div>

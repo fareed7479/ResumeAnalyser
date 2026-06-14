@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
   Upload, 
@@ -168,7 +168,7 @@ const Analyzer = () => {
                   value={jobDescription}
                   onChange={handleJobDescriptionChange}
                   placeholder="Paste the job description you're applying for here..."
-                  className="textarea-field h-32"
+                  className="textarea-field min-h-[160px] max-h-[400px] transition-all duration-200"
                   disabled={isAnalyzing}
                 />
                 <p className="text-sm text-gray-500">
