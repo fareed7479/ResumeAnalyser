@@ -18,18 +18,21 @@ const extractTextFromPDF = async (filePath) => {
 };
 
 /**
- * Extract text content from DOCX files (placeholder for future implementation)
+ * Extract text content from DOCX files
  * @param {string} filePath - Path to the DOCX file
  * @returns {Promise<string>} - Extracted text content
  */
 const extractTextFromDOCX = async (filePath) => {
-  // Note: For DOCX support, you would need to install 'mammoth' package
-  // npm install mammoth
-  // const mammoth = require('mammoth');
-  // const result = await mammoth.extractRawText({ path: filePath });
-  // return result.value;
+  // To enable DOCX support:
+  // 1. Run: npm install mammoth
+  // 2. Uncomment the following code:
+  /*
+  const mammoth = require('mammoth');
+  const result = await mammoth.extractRawText({ path: filePath });
+  return result.value;
+  */
   
-  throw new Error('DOCX extraction not implemented. Please convert to PDF or install mammoth package.');
+  throw new Error('DOCX support requires the "mammoth" package. Please install it or upload your resume as a PDF.');
 };
 
 /**

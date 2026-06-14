@@ -74,7 +74,6 @@ const analyzeResume = async (req, res) => {
     let savedReport;
     try {
       savedReport = await Report.create(report);
-      console.log(`Report saved with ID: ${savedReport._id}`);
     } catch (dbError) {
       console.error('Database save error:', dbError);
       return res.status(500).json({

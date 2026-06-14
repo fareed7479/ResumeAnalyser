@@ -11,14 +11,12 @@ const api = axios.create({
   },
 });
 
-// Request interceptor for logging
+// Request interceptor
 api.interceptors.request.use(
   (config) => {
-    console.log(`Making ${config.method?.toUpperCase()} request to ${config.url}`);
     return config;
   },
   (error) => {
-    console.error('Request error:', error);
     return Promise.reject(error);
   }
 );
@@ -29,8 +27,6 @@ api.interceptors.response.use(
     return response;
   },
   (error) => {
-    console.error('Response error:', error.response?.data || error.message);
-    
     // Handle specific error cases
     if (error.response?.status === 413) {
       error.message = 'File too large. Please upload a file smaller than 10MB.';

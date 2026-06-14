@@ -10,7 +10,7 @@ A comprehensive full-stack application that uses AI (Gemini) to analyze resumes 
 - **Career Assistant**: Chat with AI for personalized career guidance
 - **Dashboard Analytics**: Track your resume analysis history and progress
 - **Modern UI**: Beautiful, responsive interface built with React and Tailwind CSS
-- **File Support**: Upload PDF and DOCX resume files
+- **File Support**: Upload PDF and DOCX resume files (DOCX requires additional setup)
 
 ## 🛠️ Tech Stack
 
